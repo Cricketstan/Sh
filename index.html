@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HLS Player</title>
+  <link href="https://cdn.plyr.io/3.7.8/plyr.css" rel="stylesheet" />
+  <style>
+    body {
+      margin: 0;
+      background: #000;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+    video {
+      width: 90%;
+      max-width: 900px;
+      border-radius: 12px;
+      box-shadow: 0 0 25px rgba(0,0,0,0.6);
+    }
+  </style>
+</head>
+<body>
+
+  <video id="video" controls playsinline></video>
+
+  <script src="https://cdn.jsdelivr.net/npm/hls.js@latest"></script>
+  <script src="https://cdn.plyr.io/3.7.8/plyr.polyfilled.js"></script>
+  <script>
+    const video = document.getElementById('video');
+    const source = "https://allroundersuiiiterimaakichutt.onrender.com/https://mini.allinonereborn.online/jiobe.m3u8?id=169";
+
+    if (Hls.isSupported()) {
+      const hls = new Hls();
+      hls.loadSource(source);
+      hls.attachMedia(video);
+      hls.on(Hls.Events.MANIFEST_PARSED, function () {
+        video.play();
+      });
+    } else if (video.canPlayType('application/vnd.apple.mpegurl')) {
+      video.src = source;
+      video.addEventListener('loadedmetadata', function () {
+        video.play();
+      });
+    }
+
+    // Add nice controls via Plyr
+    const player = new Plyr(video, {
+      autoplay: true,
+      controls: [
+        'play-large', 'play', 'progress', 'current-time', 
+        'mute', 'volume', 'settings', 'fullscreen'
+      ]
+    });
+  </script>
+</body>
+</html>
